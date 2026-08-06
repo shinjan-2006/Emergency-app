@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emergency ID — Login</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Emergency ID</div>
+  </header>
+
+  <div class="container">
+    <h1>Welcome</h1>
+    <p class="muted">Store your emergency contacts and medical history, and share one link that first responders or trusted people can open — no login needed on their end.</p>
+
+    <div class="tabs">
+      <button id="tabLogin" class="active">Log In</button>
+      <button id="tabSignup">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="card" id="loginCard">
+      <h2>Log in</h2>
+      <label>Username</label>
+      <input id="loginUsername" autocomplete="username" />
+      <label>Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" />
+      <button class="primary" style="margin-top:18px; width:100%" id="loginBtn">Log In</button>
+      <div class="error-msg" id="loginError"></div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="card" id="signupCard" style="display:none">
+      <h2>Create your account</h2>
+      <label>Full name</label>
+      <input id="suName" autocomplete="name" />
+      <label>Username</label>
+      <input id="suUsername" autocomplete="username" />
+      <label>Password (min 6 characters)</label>
+      <input id="suPassword" type="password" autocomplete="new-password" />
+      <button class="primary" style="margin-top:18px; width:100%" id="signupBtn">Create Account</button>
+      <div class="error-msg" id="signupError"></div>
+    </div>
+
+    <footer class="note">Your login is private. The emergency link you generate after signing in is a separate, limited-info page meant for sharing.</footer>
+  </div>
+
+<script>
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const loginCard = document.getElementById('loginCard');
+  const signupCard = document.getElementById('signupCard');
+
+  tabLogin.onclick = () => {
+    tabLogin.classList.add('active'); tabSignup.classList.remove('active');
+    loginCard.style.display = 'block'; signupCard.style.display = 'none';
+  };
+  tabSignup.onclick = () => {
+    tabSignup.classList.add('active'); tabLogin.classList.remove('active');
+    signupCard.style.display = 'block'; loginCard.style.display = 'none';
+  };
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+
+  document.getElementById('loginBtn').onclick = async () => {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errEl = document.getElementById('loginError');
+    errEl.classList.remove('show');
+    if (!username || !password) return showError(errEl, 'Please fill in both fields.');
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) return showError(errEl, data.error || 'Login failed.');
+      window.location.href = '/dashboard.html';
+    } catch (e) {
+      showError(errEl, 'Something went wrong. Please try again.');
+    }
+  };
+
+  document.getElementById('signupBtn').onclick = async () => {
+    const name = document.getElementById('suName').value.trim();
+    const username = document.getElementById('suUsername').value.trim();
+    const password = document.getElementById('suPassword').value;
+    const errEl = document.getElementById('signupError');
+    errEl.classList.remove('show');
+    if (!name || !username || !password) return showError(errEl, 'Please fill in all fields.');
+
+    try {
+      const res = await fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) return showError(errEl, data.error || 'Sign up failed.');
+      window.location.href = '/dashboard.html';
+    } catch (e) {
+      showError(errEl, 'Something went wrong. Please try again.');
+    }
+  };
+</script>
+</body>
+</html>

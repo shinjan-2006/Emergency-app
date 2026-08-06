@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emergency ID — Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Emergency ID</div>
+    <div class="topbar-actions">
+      <button class="secondary" id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+
+  <div class="container wide">
+    <h1>Hi, <span id="userName">...</span></h1>
+    <p class="muted">Keep this up to date. Anyone with your emergency link below can view it instantly — without an account.</p>
+
+    <!-- Shareable emergency link -->
+    <div class="card">
+      <h2>Your emergency link <span class="pill">Share this</span></h2>
+      <p class="muted">Save this to your phone's lock screen, put it on a medical bracelet QR code, or give it to family. It shows only your contacts and medical info — never your password.</p>
+      <div class="link-box" id="emergencyLink">loading...</div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="secondary" id="copyLinkBtn">Copy Link</button>
+        <button class="secondary" id="openLinkBtn">Preview</button>
+        <button class="link-btn" id="regenBtn">Regenerate link (revokes old one)</button>
+      </div>
+    </div>
+
+    <!-- Emergency contacts -->
+    <div class="card">
+      <h2>Emergency contacts</h2>
+      <div id="contactsList"></div>
+      <button class="secondary" id="addContactBtn" style="margin-top:8px;">+ Add contact</button>
+    </div>
+
+    <!-- Medical history -->
+    <div class="card">
+      <h2>Medical history</h2>
+      <label>Blood type</label>
+      <input id="bloodType" placeholder="e.g. O+" />
+      <label>Allergies</label>
+      <textarea id="allergies" placeholder="e.g. Penicillin, peanuts"></textarea>
+      <label>Chronic conditions</label>
+      <textarea id="conditions" placeholder="e.g. Type 1 diabetes, epilepsy"></textarea>
+      <label>Current medications</label>
+      <textarea id="medications" placeholder="e.g. Insulin, metformin"></textarea>
+      <label>Other notes for responders</label>
+      <textarea id="notes" placeholder="e.g. Pacemaker installed 2022, DNR on file with hospital"></textarea>
+    </div>
+
+    <div style="margin-top:18px; display:flex; gap:10px;">
+      <button class="primary" id="saveBtn">Save changes</button>
+      <span class="success-msg" id="saveSuccess">Saved ✓</span>
+      <span class="error-msg" id="saveError"></span>
+    </div>
+
+    <!-- Nearby hospitals -->
+    <div class="card">
+      <h2>Nearest hospitals</h2>
+      <p class="muted">Uses your device's location to find nearby hospitals in case of an accident.</p>
+      <button class="primary" id="findHospitalsBtn">Find hospitals near me</button>
+      <div id="hospitalStatus" class="muted" style="margin-top:8px;"></div>
+      <div id="map" style="display:none;"></div>
+      <div id="hospitalList"></div>
+    </div>
+
+    <footer class="note">Your data is stored securely on the server behind your login. The emergency link is a separate, limited-info view intended to be shared.</footer>
+  </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

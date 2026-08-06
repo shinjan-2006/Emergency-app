@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emergency Info</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Emergency Info</div>
+  </header>
+
+  <div class="container">
+    <div id="loading" class="muted">Loading emergency information...</div>
+
+    <div id="content" style="display:none;">
+      <span class="pill">In case of accident</span>
+      <h1 id="pName">—</h1>
+
+      <div class="card">
+        <h2>Call now</h2>
+        <div id="contactsView"></div>
+      </div>
+
+      <div class="card">
+        <h2>Medical information</h2>
+        <div id="medicalView"></div>
+      </div>
+
+      <div class="card">
+        <h2>Nearest hospitals</h2>
+        <button class="primary" id="findHospitalsBtn">Find hospitals near this location</button>
+        <div id="hospitalStatus" class="muted" style="margin-top:8px;"></div>
+        <div id="hospitalList"></div>
+      </div>
+    </div>
+
+    <div id="notFound" style="display:none;">
+      <div class="error-msg show">This emergency link is invalid or has been revoked by its owner.</div>
+    </div>
+
+    <footer class="note">This page is shown without requiring a login, so it can be used quickly by first responders or trusted contacts.</footer>
+  </div>
+
+<script src="/js/emergency.js"></script>
+</body>
+</html>
